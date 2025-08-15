@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en" lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — Training Template</title>
+    <meta name="description" content="A training-friendly shop page (header, footer, filters, sort, grid/list, quick view, cart).">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header__top">
+            <div class="info">Free shipping on orders over $99</div>
+            <div class="links"><a href="#">Help</a><span>•</span><a href="#">Track Order</a><span>•</span><a href="#">Contact</a></div>
+        </div>
+        <div class="container header__middle">
+            <button class="icon-btn ghost" id="openSidebarBtn" aria-label="Open filters">≡</button>
+            <a class="logo" href="#" aria-label="Home"><img src="images/logo.png" alt="Training Logo"></a>
+            <form class="search" id="searchForm" role="search"><input type="search" id="searchInput" placeholder="Search for products..." aria-label="Search" /><button class="btn" type="submit" aria-label="Search">Search</button></form>
+            <nav class="main-nav" aria-label="Primary"><a href="#" class="link active">Shop</a><a href="#" class="link">Men</a><a href="#" class="link">Women</a><a href="#" class="link">Electronics</a><a href="#" class="link">Accessories</a></nav>
+            <div class="actions"><button class="icon-btn" aria-label="Account">👤</button><button class="icon-btn" aria-label="Wishlist">♡</button><button class="icon-btn" id="openCartBtn" aria-label="Open cart" data-count="0">🛒</button></div>
+        </div>
+        <div class="container header__bottom">
+            <div class="breadcrumbs"><a href="#">Home</a> <span>/</span> <a href="#" aria-current="page">Shop</a></div>
+            <div class="toolbar">
+                <div class="view-toggle"><button class="toggle-btn active" id="gridBtn" aria-pressed="true">Grid</button><button class="toggle-btn" id="listBtn" aria-pressed="false">List</button></div>
+                <label class="select"><span>Sort by:</span><select id="sortSelect"><option value="pop">Popularity</option><option value="rating">Average rating</option><option value="new">Latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></label>
+                <label class="select"><span>Show:</span><select id="perPageSelect"><option value="12">12</option><option value="24">24</option><option value="36">36</option></select></label>
+            </div>
+        </div>
+    </header>
+
+    <main class="container layout">
+        <aside class="sidebar" id="sidebar" aria-label="Filters">
+            <button class="sidebar__close" id="closeSidebarBtn" aria-label="Close filters">✕</button>
+            <h2 class="sidebar__title">Filter</h2>
+
+            <details open class="filter">
+                <summary>Category</summary>
+                <div class="filter__body" id="categoryFilters"></div>
+            </details>
+
+            <details class="filter">
+                <summary>Price</summary>
+                <div class="filter__body">
+                    <div class="range">
+                        <div><label for="minPrice">Min</label><input type="number" id="minPrice" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+                        <div><label for="maxPrice">Max</label><input type="number" id="maxPrice" min="0" step="1" inputmode="numeric" placeholder="9999"></div>
+                    </div>
+                    <div class="slider"><input type="range" id="priceFrom" min="0" max="2000" value="0" step="10"><input type="range" id="priceTo" min="0" max="2000" value="2000" step="10"></div>
+                    <button class="btn btn--sm" id="applyPrice">Apply</button>
+                </div>
+            </details>
+
+            <details class="filter">
+                <summary>Rating</summary>
+                <div class="filter__body rating-filter" id="ratingFilters">
+                    <label><input type="radio" name="rating" value="0" checked> All</label>
+                    <label><input type="radio" name="rating" value="4"> 4★ & up</label>
+                    <label><input type="radio" name="rating" value="3"> 3★ & up</label>
+                    <label><input type="radio" name="rating" value="2"> 2★ & up</label>
+                    <label><input type="radio" name="rating" value="1"> 1★ & up</label>
+                </div>
+            </details>
+
+            <details class="filter">
+                <summary>Product tags</summary>
+                <div class="filter__body" id="tagFilters"></div>
+            </details>
+
+            <details class="filter">
+                <summary>Availability</summary>
+                <div class="filter__body"><label><input type="checkbox" class="avail" value="inStock"> In stock only</label></div>
+            </details>
+
+            <details class="filter">
+                <summary>Features</summary>
+                <div class="filter__body"><label><input type="checkbox" class="feat" value="freeShipping"> Free shipping</label><label><input type="checkbox" class="feat" value="sale"> On sale</label><label><input type="checkbox" class="feat" value="new"> New arrival</label></div>
+            </details>
+
+            <button class="btn btn--ghost" id="clearFilters">Clear filters</button>
+        </aside>
+
+        <section class="content">
+            <div id="resultsBar" class="results"></div>
+            <div class="grid" id="productGrid" aria-live="polite" aria-busy="false"></div>
+            <nav class="pagination" aria-label="Pagination" id="pagination"></nav>
+        </section>
+    </main>
+
+    <aside class="cart" id="cart" aria-label="Cart" aria-hidden="true">
+        <div class="cart__head">
+            <h3>Your Cart</h3><button class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button></div>
+        <div class="cart__body" id="cartItems"></div>
+        <div class="cart__foot">
+            <div class="cart__row"><span>Total</span><strong id="cartTotal">0.00</strong></div><button class="btn btn--primary" id="checkoutBtn">Checkout</button></div>
+    </aside>
+    <div class="overlay" id="overlay" hidden></div>
+
+    <dialog class="modal" id="quickView">
+        <form method="dialog" class="modal__body">
+            <button class="modal__close" aria-label="Close">×</button>
+            <div class="modal__media" id="qvMedia"></div>
+            <div class="modal__content">
+                <h3 id="qvTitle"></h3>
+                <div class="price" id="qvPrice"></div>
+                <p id="qvDesc"></p>
+                <div class="rating" id="qvRating"></div>
+                <button class="btn btn--primary" id="qvAdd">Add to cart</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <a class="logo" href="#"><img src="images/Shop – Merto.htm" alt="Merto"></a>
+                <p class="muted">Training demo store UI. Built from scratch for learning purposes.</p>
+                <div class="pay"><span class="pay-badge">VISA</span><span class="pay-badge">MASTERCARD</span><span class="pay-badge">AMEX</span><span class="pay-badge">PAYPAL</span></div>
+            </div>
+            <div class="footer__col">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="#">Shipping & returns</a></li>
+                    <li><a href="#">Track order</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact us</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Men</a></li>
+                    <li><a href="#">Women</a></li>
+                    <li><a href="#">Electronics</a></li>
+                    <li><a href="#">Accessories</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Newsletter</h4>
+                <p class="muted">Subscribe for updates and special offers.</p>
+                <form class="newsletter" onsubmit="event.preventDefault(); alert('Subscribed!');"><input type="email" placeholder="Your email" required><button class="btn btn--primary">Subscribe</button></form>
+                <div class="socials"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Twitter">t</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a></div>
+            </div>
+        </div>
+        <div class="container footer__bottom"><span>© 2025 Training Store. All rights reserved.</span>
+            <nav class="footer__nav"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></nav>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
